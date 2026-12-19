@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python /path/to/claude-code-toolkit/session_length.py", "timeout": 10 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "python /path/to/claude-code-toolkit/memory_guard.py", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
